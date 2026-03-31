@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio: Países y Nacionalidades</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .correct { border-color: #10b981; background-color: #f0fdf4; }
+        .incorrect { border-color: #ef4444; background-color: #fef2f2; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        <!-- Encabezado -->
+        <div class="bg-indigo-600 p-6 text-white text-center">
+            <h1 class="text-3xl font-bold mb-2">Países y Nacionalidades</h1>
+            <p class="text-indigo-100 italic">¿De dónde son estas personas y cuál es su nacionalidad?</p>
+        </div>
+
+        <!-- Modelo de Ejemplo -->
+        <div class="bg-blue-50 p-6 border-b border-blue-100">
+            <div class="flex items-center gap-2 mb-4 text-blue-700 font-bold">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                <span>MODELO DE EJEMPLO:</span>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center gap-4 opacity-80">
+                <div class="md:w-1/3">
+                    <h3 class="font-semibold text-slate-800 text-lg">Gabriel García Márquez</h3>
+                    <p class="text-xs text-slate-500 font-mono italic">él es de... / él es...</p>
+                </div>
+                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-blue-600 mb-1 block font-bold">País:</label>
+                        <div class="p-2 border border-green-500 bg-white rounded-lg flex justify-between items-center text-slate-700">
+                            Colombia <span>✓</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-xs text-blue-600 mb-1 block font-bold">Nacionalidad:</label>
+                        <div class="p-2 border border-green-500 bg-white rounded-lg flex justify-between items-center text-slate-700">
+                            colombiano <span>✓</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instrucciones -->
+        <div id="instructions" class="p-6 bg-amber-50 border-b border-amber-100 flex gap-3 items-start">
+            <div class="text-amber-600 mt-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            </div>
+            <p class="text-amber-800 text-sm">
+                Sigue el ejemplo de arriba. Escribe el <strong>país</strong> y la <strong>nacionalidad</strong> adecuada. 
+                ¡Presta atención si son hombres, mujeres o grupos!
+            </p>
+        </div>
+
+        <!-- Marcador de Puntuación (Oculto al inicio) -->
+        <div id="score-container" class="hidden bg-indigo-50 p-4 flex flex-col items-center border-b border-indigo-100 text-slate-800 font-bold">
+            <span id="score-text">Puntuación: 0 / 28</span>
+            <div class="w-full bg-slate-200 rounded-full h-3 max-w-md mt-2">
+                <div id="progress-bar" class="bg-green-500 h-3 rounded-full transition-all duration-1000" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Lista de Ejercicios -->
+        <div id="exercise-list" class="p-6 space-y-8 text-slate-800">
+            <!-- Se genera con JS -->
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="p-8 bg-slate-50 flex justify-center gap-4">
+            <button id="check-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-10 rounded-full shadow-lg transition-transform active:scale-95">
+                Corregir mis respuestas
+            </button>
+            <button id="reset-btn" class="hidden bg-slate-700 hover:bg-slate-800 text-white font-bold py-3 px-10 rounded-full shadow-lg flex items-center gap-2 transition-transform active:scale-95">
+                Reiniciar ejercicio
+            </button>
+        </div>
+    </div>
+
+    <!-- Ayuda Gramatical -->
+    <div class="max-w-4xl mx-auto mt-12 mb-20 bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+        <h2 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            Recordatorio Gramatical
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+            <div class="bg-slate-50 p-4 rounded-xl">
+                <h4 class="font-bold text-indigo-700 mb-2">Masculino / Femenino</h4>
+                <ul class="space-y-1 text-slate-600">
+                    <li>• Colombiano / Colombiana</li>
+                    <li>• Alemán / Alemana</li>
+                    <li>• Francés / Francesa</li>
+                </ul>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl">
+                <h4 class="font-bold text-indigo-700 mb-2">Singular / Plural</h4>
+                <ul class="space-y-1 text-slate-600">
+                    <li>• Ruso / Rusos</li>
+                    <li>• Danés / Daneses</li>
+                    <li>• Estadounidense / Estadounidenses</li>
+                </ul>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl">
+                <h4 class="font-bold text-indigo-700 mb-2">Ortografía</h4>
+                <ul class="space-y-1 text-slate-600">
+                    <li>• Los países van en mayúscula.</li>
+                    <li>• Las nacionalidades van en <strong>minúscula</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const data = [
+            { id: 2, name: "George Bush y Donald Trump", country: "Estados Unidos", nationality: "estadounidenses", hint: "ellos son de... / ellos son..." },
+            { id: 3, name: "Cristiano Ronaldo", country: "Portugal", nationality: "portugués", hint: "él es de... / él es..." },
+            { id: 4, name: "Abba", country: "Suecia", nationality: "suecos", hint: "ellos son de... / ellos son..." },
+            { id: 5, name: "Vladimir Putin y Fedor Dostoievski", country: "Rusia", nationality: "rusos", hint: "ellos son de... / ellos son..." },
+            { id: 6, name: "Angela Merkel", country: "Alemania", nationality: "alemana", hint: "ella es de... / ella es..." },
+            { id: 7, name: "Friedrich Nietzsche", country: "Alemania", nationality: "alemán", hint: "él es de... / él es..." },
+            { id: 8, name: "Gustave Flaubert", country: "Francia", nationality: "francés", hint: "él es de... / él es..." },
+            { id: 9, name: "Hans Christian Andersen", country: "Dinamarca", nationality: "danés", hint: "él es de... / él es..." },
+            { id: 10, name: "Jens Stoltenberg", country: "Noruega", nationality: "noruego", hint: "él es de... / él es..." },
+            { id: 11, name: "Arnold Schwarzenegger", country: "Austria", nationality: "austriaco", hint: "él es de... / él es..." },
+            { id: 12, name: "Agatha Christie y Elizabeth Taylor", country: "Reino Unido", nationality: "británicas", hint: "ellas son de... / ellas son..." },
+            { id: 13, name: "Fidel Castro", country: "Cuba", nationality: "cubano", hint: "él es de... / él es..." },
+            { id: 14, name: "Salvador Dalí y Pedro Almodóvar", country: "España", nationality: "españoles", hint: "ellos son de... / ellos son..." },
+            { id: 15, name: "Sócrates", country: "Grecia", nationality: "griego", hint: "él es de... / él es..." }
+        ];
+
+        const listContainer = document.getElementById('exercise-list');
+
+        function renderExercises() {
+            listContainer.innerHTML = data.map(person => `
+                <div class="border-b border-slate-100 pb-6 last:border-0" data-id="${person.id}">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-1/3">
+                            <h3 class="font-semibold text-slate-800 text-lg">${person.name}</h3>
+                            <p class="text-xs text-slate-400 font-mono italic">${person.hint}</p>
+                        </div>
+                        <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="relative">
+                                <label class="text-xs text-slate-500 mb-1 block">País:</label>
+                                <input type="text" class="country-input w-full p-2 border border-slate-300 rounded-lg outline-none focus:border-indigo-500 transition-all" placeholder="...">
+                                <div class="feedback-country text-xs mt-1 hidden"></div>
+                            </div>
+                            <div class="relative">
+                                <label class="text-xs text-slate-500 mb-1 block">Nacionalidad:</label>
+                                <input type="text" class="nat-input w-full p-2 border border-slate-300 rounded-lg outline-none focus:border-indigo-500 transition-all" placeholder="...">
+                                <div class="feedback-nat text-xs mt-1 hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('check-btn').addEventListener('click', () => {
+            let score = 0;
+            const rows = listContainer.querySelectorAll('[data-id]');
+            
+            rows.forEach((row, index) => {
+                const person = data[index];
+                const countryInput = row.querySelector('.country-input');
+                const natInput = row.querySelector('.nat-input');
+                const countryFb = row.querySelector('.feedback-country');
+                const natFb = row.querySelector('.feedback-nat');
+
+                const cVal = countryInput.value.trim().toLowerCase();
+                const nVal = natInput.value.trim().toLowerCase();
+
+                // Validar País
+                if (cVal === person.country.toLowerCase()) {
+                    score++;
+                    countryInput.classList.add('correct');
+                } else {
+                    countryInput.classList.add('incorrect');
+                    countryFb.innerText = `Solución: ${person.country}`;
+                    countryFb.classList.remove('hidden');
+                    countryFb.classList.add('text-red-600');
+                }
+
+                // Validar Nacionalidad
+                if (nVal === person.nationality.toLowerCase()) {
+                    score++;
+                    natInput.classList.add('correct');
+                } else {
+                    natInput.classList.add('incorrect');
+                    natFb.innerText = `Solución: ${person.nationality}`;
+                    natFb.classList.remove('hidden');
+                    natFb.classList.add('text-red-600');
+                }
+
+                countryInput.disabled = true;
+                natInput.disabled = true;
+            });
+
+            document.getElementById('score-container').classList.remove('hidden');
+            document.getElementById('score-text').innerText = `Puntuación: ${score} / ${data.length * 2}`;
+            document.getElementById('progress-bar').style.width = `${(score / (data.length * 2)) * 100}%`;
+            document.getElementById('check-btn').classList.add('hidden');
+            document.getElementById('reset-btn').classList.remove('hidden');
+            document.getElementById('instructions').classList.add('hidden');
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            location.reload();
+        });
+
+        renderExercises();
+    </script>
+</body>
+</html>
